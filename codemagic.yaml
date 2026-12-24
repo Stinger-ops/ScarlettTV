@@ -1,53 +1,83 @@
 
 
 workflows:
+
   scarletttv-ios:
+
     name: ScarlettTV iOS
+
     max_build_duration: 30
+
     instance_type: mac_mini_m2
 
     scripts:
+
       - name: Generate Xcode project
+
         script: |
+
           brew install xcodegen
+
           xcodegen generate
 
       - name: Build iOS app
+
         script: |
+
           xcodebuild \
+
             -project ScarlettTV.xcodeproj \
+
             -scheme ScarlettTV \
+
             -sdk iphoneos \
+
             -configuration Release \
+
             -derivedDataPath build \
+
             CODE_SIGNING_ALLOWED=NO \
+
             build
 
-    
-      -         - name: Package IPA
-          script: |
-            APP="build/Build/Products/Release-iphoneos/ScarlettTV.app"
+      - name: Package IPA
 
-            echo "Checking application..."
-            ls -lah "$APP"
-            plutil -p "$APP/Info.plist"
-            ls -lah "$APP/ScarlettTV"
+        script: |
 
-            mkdir -p Payload
-            cp -R "$APP" Payload/ScarlettTV.app
+          APP="build/Build/Products/Release-iphoneos/ScarlettTV.app"
 
-            echo "Creating IPA..."
-            zip -r ScarlettTV.ipa Payload
+          echo "Checking application..."
 
-            echo "Checking IPA..."
-            unzip -l ScarlettTV.ipa
-            ls -lh ScarlettTV.ipa
+          ls -lah "$APP"
 
+          plutil -p "$APP/Info.plist"
+
+          ls -lah "$APP/ScarlettTV"
+
+          mkdir -p Payload
+
+          cp -R "$APP" Payload/ScarlettTV.app
+
+          echo "Creating IPA..."
+
+          zip -r ScarlettTV.ipa Payload
+
+          echo "Checking IPA..."
+
+          unzip -l ScarlettTV.ipa
+
+          ls -lh ScarlettTV.ipa
 
       - name: Create downloadable ZIP
+
         script: |
+
           zip ScarlettTV-download.zip ScarlettTV.ipa
 
     artifacts:
+
+      - ScarlettTV.ipa
+
+      - ScarlettTV-download.zip
       - ScarlettTV.ipa
       - ScarlettTV-download.zip
