@@ -1,4 +1,6 @@
+
 name: ScarlettTV
+
 options:
   deploymentTarget:
     iOS: "15.0"
@@ -9,9 +11,28 @@ targets:
     platform: iOS
     sources:
       - path: Sources
+    dependencies:
+      - target: ScarlettTVBroadcast
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.scarletttv.app
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "Подключение к телевизору в локальной сети."
+
+  ScarlettTVBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.scarletttv.app.broadcast
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
