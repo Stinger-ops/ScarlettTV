@@ -1,4 +1,5 @@
 
+
 name: ScarlettTV
 
 options:
@@ -29,10 +30,11 @@ targets:
       - path: BroadcastExtension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.scarletttv.app.broadcast
+        PRODUCT_BUNDLE_IDENTIFIER: com.scarletttv.app.ScarlettTVBroadcast
         SWIFT_VERSION: "5.0"
         TARGETED_DEVICE_FAMILY: "1"
         IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+        GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_FILE: BroadcastExtension/Info.plist
         SKIP_INSTALL: YES
         APPLICATION_EXTENSION_API_ONLY: YES
