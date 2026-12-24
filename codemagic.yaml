@@ -1,0 +1,9 @@
+workflows:
+  scarletttv-ios:
+    name: ScarlettTV iOS
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Verify configuration
+        script: |
+          echo "ScarlettTV configuration detected"
