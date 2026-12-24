@@ -20,26 +20,10 @@ workflows:
 
           xcodegen generate
 
-      - name: Build iOS app
-
+           - name: Build iOS app
         script: |
-
-          xcodebuild \
-
-            -project ScarlettTV.xcodeproj \
-
-            -scheme ScarlettTV \
-
-            -sdk iphoneos \
-
-            -configuration Release \
-
-            -derivedDataPath build \
-
-            CODE_SIGNING_ALLOWED=NO \
-
-            build
-
+          set -e
+          xcodebuild -project ScarlettTV.xcodeproj -scheme ScarlettTV -sdk iphoneos -configuration Release -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO build
       - name: Package IPA
 
         script: |
