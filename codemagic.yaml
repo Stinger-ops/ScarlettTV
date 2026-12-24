@@ -1,3 +1,4 @@
+
 workflows:
   scarletttv-ios:
     name: ScarlettTV iOS
@@ -21,5 +22,12 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ScarlettTV.app Payload/
+          zip -r ScarlettTV.ipa Payload
+          rm -rf Payload
+
     artifacts:
-      - build/Build/Products/Release-iphoneos/*.app
+      - ScarlettTV.ipa
